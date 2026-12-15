@@ -109,7 +109,7 @@ export default function LeetCodeStats() {
             setCalendarDataRaw({});
           }
         }
-      } catch (err) {
+      } catch {
         if (isMounted) {
           setCalendarDataRaw({});
         }

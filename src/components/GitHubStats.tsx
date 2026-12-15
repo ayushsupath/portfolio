@@ -2,6 +2,11 @@ import { Github } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { GitHubCalendar } from 'react-github-calendar';
 
+interface GitHubRepo {
+  stargazers_count: number;
+  language: string | null;
+}
+
 const languageColorMap: Record<string, string> = {
   TypeScript: 'from-blue-500 to-cyan-500',
   JavaScript: 'from-yellow-500 to-orange-500',
@@ -53,7 +58,7 @@ export default function GitHubStats() {
         }
 
         const userData = await userRes.json();
-        const reposData: Array<{ stargazers_count: number; language: string | null }> = await reposRes.json();
+        const reposData: GitHubRepo[] = await reposRes.json();
 
         if (!isMounted) return;
 
@@ -65,12 +70,12 @@ export default function GitHubStats() {
         const safeReposData = Array.isArray(reposData) ? reposData : [];
 
         const starCount = safeReposData.reduce(
-          (sum: number, repo: any) => sum + (repo?.stargazers_count || 0),
+          (sum: number, repo: GitHubRepo) => sum + (repo?.stargazers_count || 0),
           0
         );
         setTotalStars(starCount);
 
-        const languageCounts = safeReposData.reduce<Record<string, number>>((acc, repo: any) => {
+        const languageCounts = safeReposData.reduce<Record<string, number>>((acc, repo: GitHubRepo) => {
           const language = repo?.language || 'Other';
           acc[language] = (acc[language] || 0) + 1;
           return acc;
