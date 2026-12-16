@@ -1,4 +1,5 @@
 import { Github, Linkedin } from 'lucide-react';
+import { GITHUB_URL, LINKEDIN_URL } from '../config/links';
 
 export default function SimpleFooter() {
   return (
@@ -7,10 +8,10 @@ export default function SimpleFooter() {
         © {new Date().getFullYear()} Ayush Supath. All rights reserved.
       </div>
       <div className="flex space-x-6">
-        <a href="https://github.com/ayushsupath" target="_blank" rel="noopener noreferrer" className="hover:text-lime-neon transition-colors">
+        <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer" className="hover:text-lime-neon transition-colors">
           <Github className="w-5 h-5" />
         </a>
-        <a href="https://linkedin.com/in/ayushsupath" target="_blank" rel="noopener noreferrer" className="hover:text-lime-neon transition-colors">
+        <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer" className="hover:text-lime-neon transition-colors">
           <Linkedin className="w-5 h-5" />
         </a>
       </div>

@@ -26,26 +26,6 @@
   background-clip: text;
 }
 
-/* Neon Underline Hover Effect */
-.neon-underline {
-  position: relative;
-  display: inline-block;
-}
-.neon-underline::after {
-  content: '';
-  position: absolute;
-  width: 0;
-  height: 2px;
-  bottom: 0;
-  left: 0;
-  background-color: #00FF41;
-  box-shadow: 0 0 10px #00FF41, 0 0 20px #00FF41;
-  transition: width 0.5s ease-in-out;
-}
-.neon-underline:hover::after {
-  width: 100%;
-}
-
 /* Smooth Transitions for Interactive Elements */
 a, button, input[type="range"]::-webkit-slider-thumb, .cube-face {
   transition-property: all;
@@ -85,35 +65,26 @@ a, button, input[type="range"]::-webkit-slider-thumb, .cube-face {
   to { transform: rotateX(360deg) rotateY(360deg); }
 }
 
-/* Custom Glow Range Slider */
-input[type="range"].glow-slider {
-  -webkit-appearance: none;
-  appearance: none;
-  width: 100%;
-  background: transparent;
+/* Thin horizontal scrollbar for calendar containers */
+.thin-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(0, 255, 65, 0.3) rgba(255, 255, 255, 0.05);
 }
-input[type="range"].glow-slider::-webkit-slider-runnable-track {
-  width: 100%;
-  height: 8px;
-  background: #1a1a1a;
-  border-radius: 4px;
+.thin-scrollbar-orange {
+  scrollbar-color: rgba(249, 115, 22, 0.3) rgba(255, 255, 255, 0.05);
 }
-input[type="range"].glow-slider::-webkit-slider-thumb {
-  -webkit-appearance: none;
-  appearance: none;
-  height: 24px;
-  width: 24px;
-  border-radius: 50%;
-  background: #ffffff;
-  cursor: pointer;
-  margin-top: -8px; /* (8px track height / 2) - (24px thumb height / 2) */
-  box-shadow: 0 0 12px 2px rgba(0, 255, 65, 0.6);
+.thin-scrollbar::-webkit-scrollbar {
+  height: 6px;
 }
-input[type="range"].glow-slider:focus {
-  outline: none;
+.thin-scrollbar::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.05);
 }
-input[type="range"].glow-slider:focus::-webkit-slider-thumb {
-  box-shadow: 0 0 16px 4px rgba(0, 255, 65, 0.8);
+.thin-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(0, 255, 65, 0.3);
+  border-radius: 9999px;
+}
+.thin-scrollbar-orange::-webkit-scrollbar-thumb {
+  background: rgba(249, 115, 22, 0.3);
 }
 
 /* Hide internal scrollbar of react-github-calendar */

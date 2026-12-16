@@ -1,6 +1,7 @@
 import { Github } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { GitHubCalendar } from 'react-github-calendar';
+import { GITHUB_URL, GITHUB_USERNAME } from '../config/links';
 
 interface GitHubRepo {
   stargazers_count: number;
@@ -17,7 +18,7 @@ const languageColorMap: Record<string, string> = {
 };
 
 export default function GitHubStats() {
-  const gitHubUsername = 'ayushsupath';
+  const gitHubUsername = GITHUB_USERNAME;
   const [windowWidth, setWindowWidth] = useState(typeof window !== 'undefined' ? window.innerWidth : 1024);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -175,7 +176,7 @@ export default function GitHubStats() {
                 </div>
               </div>
               <a
-                href={`https://github.com/${gitHubUsername}`}
+                href={GITHUB_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="mt-6 w-full inline-flex items-center justify-center gap-2 px-6 py-3 bg-lime-neon text-slate-900 font-semibold rounded-lg hover:bg-lime-neon/90 transition transform hover:-translate-y-0.5"
@@ -247,7 +248,7 @@ export default function GitHubStats() {
               {/* Left: Calendar & Legend */}
               <div className="flex-1 min-w-0">
                 <div className="text-gray-300 mb-4 font-bold">Contribution Activity Graph</div>
-                <div className="w-full overflow-x-auto touch-pan-x py-6 px-4 bg-white/5 rounded-xl scrollbar-thin scrollbar-thumb-lime-neon/30 scrollbar-track-white/5">
+                <div className="w-full overflow-x-auto touch-pan-x py-6 px-4 bg-white/5 rounded-xl thin-scrollbar">
                   <div className="min-w-max pb-2">
                     <GitHubCalendar
                       key={selectedYear}
@@ -291,7 +292,7 @@ export default function GitHubStats() {
         {/* CTA Button */}
         <div className="text-center mt-12">
           <a
-            href={`https://github.com/${gitHubUsername}`}
+            href={GITHUB_URL}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center justify-center gap-3 px-8 py-4 bg-gradient-to-r from-lime-neon to-cyan-400 text-slate-900 font-bold rounded-lg hover:shadow-lg hover:shadow-lime-neon/30 transition transform hover:-translate-y-1"

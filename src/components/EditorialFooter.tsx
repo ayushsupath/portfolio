@@ -1,4 +1,5 @@
 import { Github, Linkedin } from 'lucide-react';
+import { GITHUB_URL, LINKEDIN_URL } from '../config/links';
 
 export default function EditorialFooter() {
   return (
@@ -12,8 +13,8 @@ export default function EditorialFooter() {
             </h2>
             <div className="flex space-x-8 justify-center md:justify-start">
               {[
-                { Icon: Github, href: 'https://github.com/ayushsupath' },
-                { Icon: Linkedin, href: 'https://linkedin.com/in/ayushsupath' },
+                { Icon: Github, href: GITHUB_URL },
+                { Icon: Linkedin, href: LINKEDIN_URL },
               ].map(({ Icon, href }, idx) => (
                 <a
                   key={idx}

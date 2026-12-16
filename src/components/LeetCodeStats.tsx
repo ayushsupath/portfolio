@@ -1,6 +1,7 @@
 import { useEffect, useState, useMemo } from 'react';
 import { ActivityCalendar } from 'react-activity-calendar';
 import { Trophy, Code, Flame, ExternalLink, CheckCircle, Award } from 'lucide-react';
+import { LEETCODE_URL, LEETCODE_USERNAME } from '../config/links';
 
 interface Submission {
   title: string;
@@ -27,7 +28,7 @@ interface LeetCodeData {
 }
 
 export default function LeetCodeStats() {
-  const username = 'ayushsupath';
+  const username = LEETCODE_USERNAME;
   const [data, setData] = useState<LeetCodeData | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -336,7 +337,7 @@ export default function LeetCodeStats() {
                   </div>
                 </div>
                 <a
-                  href={`https://leetcode.com/${username}`}
+                  href={LEETCODE_URL}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="mt-6 w-full inline-flex items-center justify-center gap-2 px-6 py-3 bg-gradient-to-r from-amber-500 to-orange-500 text-slate-900 font-bold rounded-lg hover:opacity-95 transition transform hover:-translate-y-0.5"
@@ -411,7 +412,7 @@ export default function LeetCodeStats() {
                     </div>
                   </div>
 
-                  <div className="w-full overflow-x-auto touch-pan-x py-6 px-4 bg-white/5 rounded-xl scrollbar-thin scrollbar-thumb-orange-500/30 scrollbar-track-white/5 relative">
+                  <div className="w-full overflow-x-auto touch-pan-x py-6 px-4 bg-white/5 rounded-xl thin-scrollbar thin-scrollbar-orange relative">
                     {calendarLoading && (
                       <div className="absolute inset-0 bg-slate-900/50 backdrop-blur-sm z-10 flex items-center justify-center rounded-xl">
                         <div className="w-6 h-6 border-2 border-amber-500 border-t-transparent rounded-full animate-spin"></div>
