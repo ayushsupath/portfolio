@@ -1,11 +1,21 @@
+import type { ReactNode } from 'react';
 import { Mail, Phone, MapPin, Github, Linkedin, Send } from 'lucide-react';
+import { EMAIL, GITHUB_URL, LINKEDIN_URL } from '../config/links';
 
-const contactItems = [
+interface ContactItem {
+  icon: ReactNode;
+  title: string;
+  value: string;
+  href?: string;
+  color: string;
+}
+
+const contactItems: ContactItem[] = [
   {
     icon: <Mail className="w-8 h-8 text-white" />,
     title: 'Email',
-    value: 'ayushsupath1829@gmail.com',
-    href: 'mailto:ayushsupath1829@gmail.com',
+    value: EMAIL,
+    href: `mailto:${EMAIL}`,
     color: 'from-blue-500 to-purple-600'
   },
   {
@@ -19,7 +29,6 @@ const contactItems = [
     icon: <MapPin className="w-8 h-8 text-white" />,
     title: 'Location',
     value: 'Indore, India',
-    href: '#',
     color: 'from-red-500 to-pink-600'
   }
 ];
@@ -28,13 +37,13 @@ const socials = [
   {
     icon: <Github className="w-6 h-6" />,
     label: 'GitHub',
-    href: 'https://github.com/InsaanAyu',
+    href: GITHUB_URL,
     color: 'hover:text-purple-300'
   },
   {
     icon: <Linkedin className="w-6 h-6" />,
     label: 'LinkedIn',
-    href: 'https://linkedin.com/in/ayushsupath',
+    href: LINKEDIN_URL,
     color: 'hover:text-blue-300'
   }
 ];
@@ -51,19 +60,27 @@ export default function Contact() {
         </p>
 
         <div className="grid md:grid-cols-3 gap-6 mb-12 sm:grid-cols-1 sm:gap-4 sm:mb-6">
-          {contactItems.map((item) => (
-            <a
-              key={item.title}
-              href={item.href}
-              className="group bg-white/10 backdrop-blur-md rounded-2xl p-8 border border-white/20 shadow-xl hover:shadow-2xl transition-all duration-300 hover:scale-105 text-center block sm:p-5"
-            >
-              <div className={`w-16 h-16 bg-gradient-to-br ${item.color} rounded-full flex items-center justify-center mx-auto mb-4 group-hover:animate-bounce sm:w-12 sm:h-12 sm:mb-2`}>
-                {item.icon}
+          {contactItems.map((item) => {
+            const cardClass = "group bg-white/10 backdrop-blur-md rounded-2xl p-8 border border-white/20 shadow-xl hover:shadow-2xl transition-all duration-300 hover:scale-105 text-center block sm:p-5";
+            const content = (
+              <>
+                <div className={`w-16 h-16 bg-gradient-to-br ${item.color} rounded-full flex items-center justify-center mx-auto mb-4 group-hover:animate-bounce sm:w-12 sm:h-12 sm:mb-2`}>
+                  {item.icon}
+                </div>
+                <h3 className="text-xl font-bold text-white mb-2 sm:text-base sm:mb-1">{item.title}</h3>
+                <p className="text-gray-300 sm:text-sm">{item.value}</p>
+              </>
+            );
+            return item.href ? (
+              <a key={item.title} href={item.href} className={cardClass}>
+                {content}
+              </a>
+            ) : (
+              <div key={item.title} className={cardClass}>
+                {content}
               </div>
-              <h3 className="text-xl font-bold text-white mb-2 sm:text-base sm:mb-1">{item.title}</h3>
-              <p className="text-gray-300 sm:text-sm">{item.value}</p>
-            </a>
-          ))}
+            );
+          })}
         </div>
 
         {/* Social Links */}
@@ -85,7 +102,7 @@ export default function Contact() {
           </div>
 
           <a
-            href="mailto:ayushsupath1829@gmail.com"
+            href={`mailto:${EMAIL}`}
             className="inline-flex items-center gap-2 bg-gradient-to-r from-purple-500 to-pink-500 text-white px-8 py-4 rounded-full font-bold text-lg transform transition-all duration-300 hover:scale-110 hover:shadow-lg sm:px-5 sm:py-2 sm:text-base"
           >
             <Send className="w-5 h-5" />

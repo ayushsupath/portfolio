@@ -68,7 +68,7 @@ export default function Education() {
                     <div className="text-4xl mb-3 sm:text-2xl">{edu.icon}</div>
                     <h2 className="text-2xl font-bold text-white mb-2 sm:text-lg">{edu.degree}</h2>
                     <p className="text-white/90 text-lg mb-1 sm:text-base">{edu.institution}</p>
-                    <p className="text-white/80 text-md font-semibold sm:text-sm">{edu.status}</p>
+                    <p className="text-white/80 text-base font-semibold sm:text-sm">{edu.status}</p>
                   </div>
                 </div>
               </div>

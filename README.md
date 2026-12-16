@@ -4,7 +4,7 @@
 
 <br/>
 
-[![Live Demo](https://img.shields.io/badge/🚀%20Live%20Demo-Visit%20Portfolio-blueviolet?style=for-the-badge)](https://ayushsupath.vercel.app)
+[![Live Demo](https://img.shields.io/badge/🚀%20Live%20Demo-Visit%20Portfolio-blueviolet?style=for-the-badge)](https://portfolio-rust-eta-76.vercel.app)
 [![React](https://img.shields.io/badge/React%2018-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)](https://reactjs.org/)
 [![TypeScript](https://img.shields.io/badge/TypeScript%205-007ACC?style=for-the-badge&logo=typescript&logoColor=white)](https://typescriptlang.org/)
 [![Vite](https://img.shields.io/badge/Vite%205-646CFF?style=for-the-badge&logo=vite&logoColor=white)](https://vitejs.dev/)
@@ -16,7 +16,6 @@
 ![GitHub stars](https://img.shields.io/github/stars/ayushsupath/portfolio?style=social)
 ![GitHub forks](https://img.shields.io/github/forks/ayushsupath/portfolio?style=social)
 ![GitHub last commit](https://img.shields.io/github/last-commit/ayushsupath/portfolio?color=green)
-![License](https://img.shields.io/github/license/ayushsupath/portfolio?color=blue)
 
 </div>
 
@@ -38,11 +37,7 @@ This is a **cinematic, high-fidelity personal portfolio website** meticulously c
 
 ### 🎨 Premium UI/UX & Layout
 - **3D Cinematic Hero:** A dynamic, layered landing experience with smooth depth effects and glassmorphism styling.
-- **Bento Grid Showcase:** A modern grid design showcasing selected works with interactive hover-reveal states, CSS grayscale-to-color transition, and neon underline details.
 - **Cinematic Navbar & Modal Portals:** Floating blur navigation header and a custom overlay Contact Modal for friction-free messaging.
-
-### 💰 Client Engagement & ROI Tooling
-- **Interactive ROI Calculator:** Built-in pricing estimator featuring dynamic sliders that let potential clients drag and evaluate projected development values and service packages (Starter, Growth, Enterprise).
 
 ---
 
@@ -68,6 +63,8 @@ src/
 ├── main.tsx                # Application Entry point
 ├── App.tsx                 # Routing & Root Configuration
 ├── index.css               # Styling System & Layout Tokens
+├── config/
+│   └── links.ts            # Email, site URL, social links & usernames
 ├── vite-env.d.ts           # Vite Global Type Definitions
 │
 ├── pages/                  # Top-Level Layout Pages
@@ -86,11 +83,9 @@ src/
     ├── EditorialFooter.tsx # Structured Media Footer
     ├── Layout.tsx          # Page Wrapper with Navigation/Footer
     ├── ErrorBoundary.tsx   # React Fallback Error Handler
-    ├── BentoGrid.tsx       # Modern Portfolio Showcase Grid
     ├── Hero3D.tsx          # Cinematic 3D Hero Section
     ├── GitHubStats.tsx     # Star, Repository, & Contribution Heatmap Card
     ├── LeetCodeStats.tsx   # Problem Breakdown & Solution Tracker
-    ├── PricingCalculator.tsx # Client-facing Tier & ROI Estimation Slider
     └── ContactModal.tsx    # Modal Portal for Quick Messages
 ```
 
@@ -135,22 +130,19 @@ npm run preview
 
 To tailor this portfolio to your own profile and stats, update the configuration points below:
 
-### 1. Update LeetCode Username
-Open [src/components/LeetCodeStats.tsx](file:///d:/Ayush_Portfolio/portfolio/src/components/LeetCodeStats.tsx) and edit:
+### 1. Update Links & Usernames
+All contact details, social links and usernames (used by the footers, Contact page, [GitHubStats](src/components/GitHubStats.tsx) and [LeetCodeStats](src/components/LeetCodeStats.tsx)) live in [src/config/links.ts](src/config/links.ts):
 ```typescript
-const username = 'your-leetcode-username'; // Line 30
+export const EMAIL = 'you@example.com';
+export const GITHUB_USERNAME = 'your-github-username';
+export const LEETCODE_USERNAME = 'your-leetcode-username';
+// ...plus SITE_URL, GITHUB_URL, LINKEDIN_URL, LEETCODE_URL
 ```
 
-### 2. Update GitHub Username
-Open [src/components/GitHubStats.tsx](file:///d:/Ayush_Portfolio/portfolio/src/components/GitHubStats.tsx) and edit:
-```typescript
-const gitHubUsername = 'your-github-username'; // Line 15
-```
+### 2. Update Projects
+Edit the projects array inside [src/pages/Projects.tsx](src/pages/Projects.tsx) to list your own products.
 
-### 3. Update Projects list in Bento Grid
-Edit the projects array inside [src/components/BentoGrid.tsx](file:///d:/Ayush_Portfolio/portfolio/src/components/BentoGrid.tsx#L1-L34) to list your own products.
-
-### 4. Custom Personal Information
+### 3. Custom Personal Information
 Update files under `src/pages/` (`About.tsx`, `Experience.tsx`, `Skills.tsx`, `Education.tsx`, `Certifications.tsx`) to supply your personal bio, skill levels, experiences, and academic achievements.
 
 ---
@@ -169,18 +161,12 @@ For immediate hosting on Vercel:
 
 <div align="center">
 
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white)](https://linkedin.com/in/ayushsupath)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/ayushsupath/)
 [![GitHub](https://img.shields.io/badge/GitHub-100000?style=for-the-badge&logo=github&logoColor=white)](https://github.com/ayushsupath)
-[![Gmail](https://img.shields.io/badge/Gmail-D14836?style=for-the-badge&logo=gmail&logoColor=white)](mailto:ayushsupath@gmail.com)
-[![Portfolio](https://img.shields.io/badge/Portfolio-blueviolet?style=for-the-badge&logo=vercel&logoColor=white)](https://ayushsupath.vercel.app)
+[![Gmail](https://img.shields.io/badge/Gmail-D14836?style=for-the-badge&logo=gmail&logoColor=white)](mailto:ayushsupath1829@gmail.com)
+[![Portfolio](https://img.shields.io/badge/Portfolio-blueviolet?style=for-the-badge&logo=vercel&logoColor=white)](https://portfolio-rust-eta-76.vercel.app)
 
 </div>
-
----
-
-## 📄 License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
 
 ---
 
