@@ -6,7 +6,17 @@ import { GITHUB_URL, GITHUB_USERNAME } from '../config/links';
 interface GitHubRepo {
   stargazers_count: number;
   language: string | null;
+  fork: boolean;
 }
+
+interface LanguageStat {
+  lang: string;
+  percent: number;
+  color: string;
+}
+
+const CURRENT_YEAR = new Date().getFullYear();
+const YEARS = Array.from({ length: 4 }, (_, i) => CURRENT_YEAR - i);
 
 const languageColorMap: Record<string, string> = {
   TypeScript: 'from-blue-500 to-cyan-500',
@@ -22,18 +32,11 @@ export default function GitHubStats() {
   const [windowWidth, setWindowWidth] = useState(typeof window !== 'undefined' ? window.innerWidth : 1024);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-  const [selectedYear, setSelectedYear] = useState<number>(2026);
+  const [selectedYear, setSelectedYear] = useState<number>(CURRENT_YEAR);
   const [publicRepos, setPublicRepos] = useState<number>(0);
   const [followers, setFollowers] = useState<number>(0);
   const [totalStars, setTotalStars] = useState<number>(0);
-  const [topLanguages, setTopLanguages] = useState(
-    [
-      { lang: 'TypeScript', percent: 45, color: languageColorMap.TypeScript },
-      { lang: 'JavaScript', percent: 30, color: languageColorMap.JavaScript },
-      { lang: 'Python', percent: 15, color: languageColorMap.Python },
-      { lang: 'CSS/HTML', percent: 10, color: languageColorMap.CSS },
-    ]
-  );
+  const [topLanguages, setTopLanguages] = useState<LanguageStat[]>([]);
 
   useEffect(() => {
     const handleResize = () => setWindowWidth(window.innerWidth);
@@ -69,14 +72,16 @@ export default function GitHubStats() {
 
         // Safeguard against non-array responses (e.g. rate limit error objects)
         const safeReposData = Array.isArray(reposData) ? reposData : [];
+        // Only count original work: forked repos inflate stars and skew languages
+        const ownRepos = safeReposData.filter((repo) => repo?.fork !== true);
 
-        const starCount = safeReposData.reduce(
+        const starCount = ownRepos.reduce(
           (sum: number, repo: GitHubRepo) => sum + (repo?.stargazers_count || 0),
           0
         );
         setTotalStars(starCount);
 
-        const languageCounts = safeReposData.reduce<Record<string, number>>((acc, repo: GitHubRepo) => {
+        const languageCounts = ownRepos.reduce<Record<string, number>>((acc, repo: GitHubRepo) => {
           const language = repo?.language || 'Other';
           acc[language] = (acc[language] || 0) + 1;
           return acc;
@@ -92,9 +97,7 @@ export default function GitHubStats() {
             color: languageColorMap[lang] ?? languageColorMap.Other,
           }));
 
-        if (sortedLanguages.length > 0) {
-          setTopLanguages(sortedLanguages);
-        }
+        setTopLanguages(sortedLanguages);
       } catch (err) {
         if (!isMounted) return;
         setError(err instanceof Error ? err.message : 'Failed to load GitHub statistics');
@@ -134,8 +137,7 @@ export default function GitHubStats() {
 
         {error ? (
           <div className="bg-red-500/10 border border-red-500/20 rounded-2xl p-6 mb-10 text-red-200">
-            <p className="font-medium">Unable to load GitHub data.</p>
-            <p className="text-sm text-red-100 mt-2">{error}</p>
+            <p className="font-medium">Couldn't load GitHub stats</p>
           </div>
         ) : null}
 
@@ -153,25 +155,19 @@ export default function GitHubStats() {
                 <div className="flex justify-between items-center p-3 bg-white/5 rounded-lg hover:bg-white/10 transition">
                   <span className="text-gray-400">Public Repositories</span>
                   <span className="text-2xl font-bold text-lime-neon">
-                    {loading ? '—' : publicRepos}
+                    {loading || error ? '—' : publicRepos}
                   </span>
                 </div>
                 <div className="flex justify-between items-center p-3 bg-white/5 rounded-lg hover:bg-white/10 transition">
                   <span className="text-gray-400">Total Stars</span>
                   <span className="text-2xl font-bold text-cyan-400">
-                    {loading ? '—' : totalStars}
+                    {loading || error ? '—' : totalStars}
                   </span>
                 </div>
                 <div className="flex justify-between items-center p-3 bg-white/5 rounded-lg hover:bg-white/10 transition">
                   <span className="text-gray-400">GitHub Followers</span>
                   <span className="text-2xl font-bold text-purple-400">
-                    {loading ? '—' : followers}
-                  </span>
-                </div>
-                <div className="flex justify-between items-center p-3 bg-white/5 rounded-lg hover:bg-white/10 transition">
-                  <span className="text-gray-400">Contributions (1y)</span>
-                  <span className="text-2xl font-bold text-pink-400">
-                    {loading ? '—' : '—'}
+                    {loading || error ? '—' : followers}
                   </span>
                 </div>
               </div>
@@ -196,7 +192,20 @@ export default function GitHubStats() {
                 Top Languages
               </h3>
               <div className="space-y-4">
-                {topLanguages.map((item) => (
+                {loading &&
+                  [0, 1, 2, 3].map((i) => (
+                    <div key={i} className="animate-pulse">
+                      <div className="flex justify-between items-center mb-2">
+                        <div className="h-4 w-24 bg-white/10 rounded"></div>
+                        <div className="h-4 w-8 bg-white/10 rounded"></div>
+                      </div>
+                      <div className="w-full h-2 bg-white/10 rounded-full"></div>
+                    </div>
+                  ))}
+                {!loading && error && (
+                  <p className="text-gray-400 text-sm">Couldn't load GitHub stats</p>
+                )}
+                {!loading && !error && topLanguages.map((item) => (
                   <div key={item.lang}>
                     <div className="flex justify-between items-center mb-2">
                       <span className="text-gray-300 font-medium">{item.lang}</span>
@@ -217,32 +226,8 @@ export default function GitHubStats() {
           </div>
         </div>
 
-        {/* GitHub Data Summary */}
-        <div className="grid md:grid-cols-2 gap-8">
-          <div className="bg-gradient-to-br from-slate-900 to-slate-800 rounded-2xl p-6 border border-white/10 hover:border-green-400/30 transition-all duration-300 overflow-hidden min-h-[350px]">
-            <div className="text-gray-300 mb-4">
-              {loading ? 'Loading GitHub overview…' : 'Overview pulled directly from GitHub API.'}
-            </div>
-            <div className="space-y-4">
-              <div className="flex justify-between items-center p-4 bg-white/5 rounded-lg">
-                <span className="text-gray-400">Profile</span>
-                <span className="text-white font-semibold">{gitHubUsername}</span>
-              </div>
-              <div className="flex justify-between items-center p-4 bg-white/5 rounded-lg">
-                <span className="text-gray-400">Repositories</span>
-                <span className="text-white font-semibold">{loading ? '—' : publicRepos}</span>
-              </div>
-              <div className="flex justify-between items-center p-4 bg-white/5 rounded-lg">
-                <span className="text-gray-400">Followers</span>
-                <span className="text-white font-semibold">{loading ? '—' : followers}</span>
-              </div>
-              <div className="flex justify-between items-center p-4 bg-white/5 rounded-lg">
-                <span className="text-gray-400">Stars</span>
-                <span className="text-white font-semibold">{loading ? '—' : totalStars}</span>
-              </div>
-            </div>
-          </div>
-
+        {/* Contribution Activity */}
+        <div>
           <div className="bg-gradient-to-br from-slate-900 to-slate-800 rounded-2xl p-6 border border-white/10 hover:border-purple-400/30 transition-all duration-300 min-h-[350px]">
             <div className="flex flex-col lg:flex-row gap-6">
               {/* Left: Calendar & Legend */}
@@ -271,7 +256,7 @@ export default function GitHubStats() {
 
               {/* Right: Year List Selector */}
               <div className="flex lg:flex-col gap-2 flex-wrap lg:justify-start justify-center">
-                {[2026, 2025, 2024, 2023].map((y) => (
+                {YEARS.map((y) => (
                   <button
                     key={y}
                     onClick={() => setSelectedYear(y)}

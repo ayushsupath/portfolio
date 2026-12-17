@@ -27,12 +27,98 @@ interface LeetCodeData {
   totalQuestions: number;
 }
 
+const CURRENT_YEAR = new Date().getFullYear();
+const YEARS = Array.from({ length: 4 }, (_, i) => CURRENT_YEAR - i);
+
+type Difficulty = 'easy' | 'medium' | 'hard';
+
+const difficultyColorClasses: Record<Difficulty, { stroke: string; text: string }> = {
+  easy: {
+    stroke: 'stroke-[#00b8a3]',
+    text: 'text-[#00b8a3]',
+  },
+  medium: {
+    stroke: 'stroke-[#ffc01e]',
+    text: 'text-[#ffc01e]',
+  },
+  hard: {
+    stroke: 'stroke-[#ef4743]',
+    text: 'text-[#ef4743]',
+  },
+};
+
+interface CircularProgressProps {
+  solved: number;
+  total: number;
+  color: Difficulty;
+  title: string;
+}
+
+const RING_RADIUS = 36;
+const RING_CIRCUMFERENCE = 2 * Math.PI * RING_RADIUS;
+
+// Defined at module scope so React keeps the same component identity across
+// parent renders; otherwise the ring remounts and the CSS transition never runs.
+function CircularProgress({ solved, total, color, title }: CircularProgressProps) {
+  const [animated, setAnimated] = useState(false);
+
+  useEffect(() => {
+    const frame = requestAnimationFrame(() => setAnimated(true));
+    return () => cancelAnimationFrame(frame);
+  }, []);
+
+  const percentage = total > 0 ? Math.round((solved / total) * 1000) / 10 : 0;
+  const targetOffset = RING_CIRCUMFERENCE - (Math.min(percentage, 100) / 100) * RING_CIRCUMFERENCE;
+  const strokeDashoffset = animated ? targetOffset : RING_CIRCUMFERENCE;
+  const activeColor = difficultyColorClasses[color];
+
+  return (
+    <div className="flex flex-col items-center p-6 bg-white/5 rounded-xl border border-white/5 hover:border-white/10 transition-all duration-300">
+      <span className="text-gray-400 font-semibold mb-4 text-sm tracking-wider uppercase">{title}</span>
+      <div className="relative w-24 h-24">
+        {/* Base Circle */}
+        <svg className="w-full h-full transform -rotate-90">
+          <circle
+            cx="48"
+            cy="48"
+            r={RING_RADIUS}
+            className="stroke-slate-800"
+            strokeWidth="6"
+            fill="transparent"
+          />
+          {/* Progress Circle */}
+          <circle
+            cx="48"
+            cy="48"
+            r={RING_RADIUS}
+            className={`${activeColor.stroke} transition-all duration-1000 ease-out`}
+            strokeWidth="6"
+            fill="transparent"
+            strokeDasharray={RING_CIRCUMFERENCE}
+            strokeDashoffset={strokeDashoffset}
+            strokeLinecap="round"
+          />
+        </svg>
+        {/* Inner Content */}
+        <div className="absolute inset-0 flex flex-col items-center justify-center">
+          <span className={`text-lg font-bold ${activeColor.text}`}>{percentage}%</span>
+          <span className="text-xs text-gray-500">solved</span>
+        </div>
+      </div>
+      <div className="mt-4 text-center">
+        <span className="text-xl font-bold text-white">{solved}</span>
+        <span className="text-gray-500 text-sm"> / {total}</span>
+      </div>
+    </div>
+  );
+}
+
 export default function LeetCodeStats() {
   const username = LEETCODE_USERNAME;
   const [data, setData] = useState<LeetCodeData | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-  const [selectedYear, setSelectedYear] = useState<number>(2026);
+  const [selectedYear, setSelectedYear] = useState<number>(CURRENT_YEAR);
   const [windowWidth, setWindowWidth] = useState(typeof window !== 'undefined' ? window.innerWidth : 1024);
   const [calendarDataRaw, setCalendarDataRaw] = useState<Record<string, number> | null>(null);
   const [calendarLoading, setCalendarLoading] = useState(false);
@@ -177,6 +263,10 @@ export default function LeetCodeStats() {
   const blockMargin = isMobile ? 2 : 4;
   const fontSize = isMobile ? 10 : 13;
 
+  const acceptedSubmissions = data
+    ? data.recentSubmissions.filter((sub) => sub.statusDisplay === 'Accepted')
+    : [];
+
   const formatTimeAgo = (timestampStr: string) => {
     const timestampSec = parseInt(timestampStr, 10);
     const diffMs = Date.now() - (timestampSec * 1000);
@@ -195,77 +285,6 @@ export default function LeetCodeStats() {
       day: 'numeric',
       year: 'numeric'
     });
-  };
-
-  // Helper for rendering SVG circular progress bar
-  const CircularProgress = ({ solved, total, color, title }: { solved: number; total: number; color: string; title: string }) => {
-    const percentage = total > 0 ? Math.round((solved / total) * 1000) / 10 : 0;
-    const radius = 36;
-    const circumference = 2 * Math.PI * radius;
-    const strokeDashoffset = circumference - (Math.min(percentage, 100) / 100) * circumference;
-
-    const colorClasses: Record<string, { stroke: string; text: string; bg: string; glow: string }> = {
-      easy: {
-        stroke: 'stroke-[#00b8a3]',
-        text: 'text-[#00b8a3]',
-        bg: 'bg-[#00b8a3]/10',
-        glow: 'shadow-[#00b8a3]/20',
-      },
-      medium: {
-        stroke: 'stroke-[#ffc01e]',
-        text: 'text-[#ffc01e]',
-        bg: 'bg-[#ffc01e]/10',
-        glow: 'shadow-[#ffc01e]/20',
-      },
-      hard: {
-        stroke: 'stroke-[#ef4743]',
-        text: 'text-[#ef4743]',
-        bg: 'bg-[#ef4743]/10',
-        glow: 'shadow-[#ef4743]/20',
-      }
-    };
-
-    const activeColor = colorClasses[color] || colorClasses.easy;
-
-    return (
-      <div className="flex flex-col items-center p-6 bg-white/5 rounded-xl border border-white/5 hover:border-white/10 transition-all duration-300">
-        <span className="text-gray-400 font-semibold mb-4 text-sm tracking-wider uppercase">{title}</span>
-        <div className="relative w-24 h-24">
-          {/* Base Circle */}
-          <svg className="w-full h-full transform -rotate-90">
-            <circle
-              cx="48"
-              cy="48"
-              r={radius}
-              className="stroke-slate-800"
-              strokeWidth="6"
-              fill="transparent"
-            />
-            {/* Progress Circle */}
-            <circle
-              cx="48"
-              cy="48"
-              r={radius}
-              className={`${activeColor.stroke} transition-all duration-1000 ease-out`}
-              strokeWidth="6"
-              fill="transparent"
-              strokeDasharray={circumference}
-              strokeDashoffset={strokeDashoffset}
-              strokeLinecap="round"
-            />
-          </svg>
-          {/* Inner Content */}
-          <div className="absolute inset-0 flex flex-col items-center justify-center">
-            <span className={`text-lg font-bold ${activeColor.text}`}>{percentage}%</span>
-            <span className="text-xs text-gray-500">solved</span>
-          </div>
-        </div>
-        <div className="mt-4 text-center">
-          <span className="text-xl font-bold text-white">{solved}</span>
-          <span className="text-gray-500 text-sm"> / {total}</span>
-        </div>
-      </div>
-    );
   };
 
   return (
@@ -302,7 +321,7 @@ export default function LeetCodeStats() {
             {/* Stats Overview & Difficulty Rings */}
             <div className="grid lg:grid-cols-3 gap-8 mb-12">
               {/* Profile Card */}
-              <div className="bg-gradient-to-br from-slate-900 to-slate-800 rounded-2xl p-8 border border-white/10 hover:border-amber-500/30 transition-all duration-300 overflow-hidden group flex flex-col justify-between">
+              <div className="relative bg-gradient-to-br from-slate-900 to-slate-800 rounded-2xl p-8 border border-white/10 hover:border-amber-500/30 transition-all duration-300 overflow-hidden group flex flex-col justify-between">
                 <div className="absolute inset-0 bg-gradient-to-r from-amber-500/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
                 <div className="relative z-10 w-full">
                   <h3 className="text-xl font-bold text-white mb-6 flex items-center gap-2">
@@ -313,7 +332,7 @@ export default function LeetCodeStats() {
                     <div className="flex justify-between items-center p-3 bg-white/5 rounded-lg hover:bg-white/10 transition">
                       <span className="text-gray-400">Global Ranking</span>
                       <span className="text-xl font-bold text-amber-400">
-                        #{(data.ranking ?? 0).toLocaleString()}
+                        {data.ranking ? `#${data.ranking.toLocaleString()}` : '—'}
                       </span>
                     </div>
                     <div className="flex justify-between items-center p-3 bg-white/5 rounded-lg hover:bg-white/10 transition">
@@ -396,7 +415,7 @@ export default function LeetCodeStats() {
                     </div>
                     {/* Year Selector */}
                     <div className="flex gap-1.5 flex-wrap">
-                      {[2026, 2025, 2024, 2023].map((y) => (
+                      {YEARS.map((y) => (
                         <button
                           key={y}
                           onClick={() => setSelectedYear(y)}
@@ -451,7 +470,7 @@ export default function LeetCodeStats() {
                     Recent Accepted Solutions
                   </h4>
                   <div className="space-y-3.5">
-                    {data.recentSubmissions && data.recentSubmissions.slice(0, 5).map((sub, idx) => (
+                    {acceptedSubmissions.slice(0, 5).map((sub, idx) => (
                       <div
                         key={idx}
                         className="flex justify-between items-center p-3 bg-white/5 hover:bg-white/10 rounded-lg transition border border-transparent hover:border-white/5 group"
@@ -469,8 +488,8 @@ export default function LeetCodeStats() {
                         </span>
                       </div>
                     ))}
-                    {(!data.recentSubmissions || data.recentSubmissions.length === 0) && (
-                      <p className="text-gray-400 text-sm text-center py-8">No recent submissions found.</p>
+                    {acceptedSubmissions.length === 0 && (
+                      <p className="text-gray-400 text-sm text-center py-8">No recent accepted solutions</p>
                     )}
                   </div>
                 </div>
