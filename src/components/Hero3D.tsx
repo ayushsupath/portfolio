@@ -35,13 +35,13 @@ export default function Hero3D() {
             <div key={idx} className={`cube-face ${face.className} group overflow-hidden border border-white/10 bg-black`}>
               <img 
                 src={face.image} 
-                alt={face.title}
+                alt=""
                 className="absolute inset-0 w-full h-full object-cover grayscale opacity-50 group-hover:grayscale-0 group-hover:opacity-80 transition-all duration-700 scale-105 group-hover:scale-100"
               />
               <div className="absolute inset-0 bg-black/40 group-hover:bg-black/20 transition-colors duration-700"></div>
-              <h2 className="relative z-10 text-2xl md:text-4xl font-bold tracking-widest text-white m-auto drop-shadow-2xl">
+              <span className="relative z-10 text-2xl md:text-4xl font-bold tracking-widest text-white m-auto drop-shadow-2xl">
                 {face.title}
-              </h2>
+              </span>
             </div>
           ))}
         </div>
