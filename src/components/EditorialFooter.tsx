@@ -13,17 +13,18 @@ export default function EditorialFooter() {
             </h2>
             <div className="flex space-x-8 justify-center md:justify-start">
               {[
-                { Icon: Github, href: GITHUB_URL },
-                { Icon: Linkedin, href: LINKEDIN_URL },
-              ].map(({ Icon, href }, idx) => (
+                { Icon: Github, href: GITHUB_URL, label: 'GitHub' },
+                { Icon: Linkedin, href: LINKEDIN_URL, label: 'LinkedIn' },
+              ].map(({ Icon, href, label }) => (
                 <a
-                  key={idx}
+                  key={label}
                   href={href}
+                  aria-label={label}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="group relative inline-flex items-center text-zinc-400 hover:text-white transition-colors"
                 >
-                  <Icon className="w-8 h-8 relative z-10" />
+                  <Icon className="w-8 h-8 relative z-10" aria-hidden="true" />
                   <span className="absolute -bottom-2 left-0 w-0 h-0.5 bg-lime-neon transition-all duration-300 group-hover:w-full"></span>
                 </a>
               ))}
