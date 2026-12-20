@@ -1,6 +1,7 @@
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, Link } from 'react-router-dom';
 import Layout from './components/Layout';
 import ErrorBoundary from './components/ErrorBoundary';
+import { ctaBase, ctaSolid, focusRing } from './components/ui/styles';
 import Home from './pages/Home';
 import About from './pages/About';
 import Experience from './pages/Experience';
@@ -12,12 +13,12 @@ import Contact from './pages/Contact';
 
 function NotFound() {
   return (
-    <div className="min-h-screen flex flex-col items-center justify-center bg-dark-bg text-white">
-      <h1 className="text-6xl font-bold mb-4">404</h1>
-      <p className="text-2xl text-gray-400 mb-8">Page Not Found</p>
-      <a href="/" className="px-6 py-3 bg-lime-neon text-slate-900 font-bold rounded-lg hover:bg-lime-neon/90 transition">
+    <div className="min-h-screen flex flex-col items-center justify-center bg-dark-bg text-white pt-28 pb-20 px-4 md:px-8 text-center">
+      <h1 className="text-7xl md:text-9xl font-black leading-none tracking-tighter text-lime-neon mb-4">404</h1>
+      <p className="text-xl md:text-2xl font-bold uppercase tracking-widest text-zinc-400 mb-8 md:mb-10">Page Not Found</p>
+      <Link to="/" className={`${ctaBase} ${ctaSolid} ${focusRing}`}>
         Back to Home
-      </a>
+      </Link>
     </div>
   );
 }

@@ -1,4 +1,5 @@
 import { Component, ErrorInfo, ReactNode } from 'react';
+import { ctaBase, ctaSolid, focusRing } from './ui/styles';
 
 interface Props {
   children?: ReactNode;
@@ -6,7 +7,6 @@ interface Props {
 
 interface State {
   hasError: boolean;
-  error?: Error;
 }
 
 class ErrorBoundary extends Component<Props, State> {
@@ -14,8 +14,8 @@ class ErrorBoundary extends Component<Props, State> {
     hasError: false
   };
 
-  public static getDerivedStateFromError(error: Error): State {
-    return { hasError: true, error };
+  public static getDerivedStateFromError(): State {
+    return { hasError: true };
   }
 
   public componentDidCatch(error: Error, errorInfo: ErrorInfo) {
@@ -25,14 +25,17 @@ class ErrorBoundary extends Component<Props, State> {
   public render() {
     if (this.state.hasError) {
       return (
-        <div className="min-h-screen flex flex-col items-center justify-center bg-slate-900 text-white p-6">
-          <h1 className="text-4xl font-bold mb-4 text-red-500">Oops, something went wrong.</h1>
-          <p className="text-xl text-gray-400 mb-8 max-w-2xl text-center">
-            {this.state.error?.message || "An unexpected error occurred."}
+        <div className="min-h-screen flex flex-col items-center justify-center bg-dark-bg text-white px-4 md:px-8 text-center">
+          <h1 className="text-3xl md:text-5xl font-black tracking-tighter uppercase text-white mb-4 break-words">
+            Oops, something went wrong.
+          </h1>
+          <p className="text-base md:text-xl text-zinc-400 mb-8 max-w-2xl">
+            An unexpected error occurred.
           </p>
           <button
+            type="button"
             onClick={() => window.location.reload()}
-            className="px-6 py-3 bg-amber-500 text-slate-900 font-bold rounded-lg hover:bg-amber-400 transition"
+            className={`${ctaBase} ${ctaSolid} ${focusRing}`}
           >
             Reload Page
           </button>

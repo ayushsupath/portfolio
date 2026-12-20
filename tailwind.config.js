@@ -23,18 +23,12 @@ export default {
         widest: '0.2em',
       },
       keyframes: {
-        'spin-reverse': {
-          from: { transform: 'rotate(360deg)' },
-          to: { transform: 'rotate(0deg)' },
-        },
         'fade-in-scale': {
           from: { opacity: '0', transform: 'scale(0.95)' },
           to: { opacity: '1', transform: 'scale(1)' },
         },
       },
       animation: {
-        'spin-slow': 'spin 8s linear infinite',
-        'spin-reverse': 'spin-reverse 10s linear infinite',
         'fade-in-scale': 'fade-in-scale 0.3s ease-out both',
       },
       boxShadow: {
