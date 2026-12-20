@@ -1,79 +1,77 @@
+import type { LucideIcon } from 'lucide-react';
 import { Rocket, Zap, Star, Shield, Globe, Server } from 'lucide-react';
+import PageHeader from '../components/ui/PageHeader';
+import Card from '../components/ui/Card';
 
-const highlights = [
+interface Highlight {
+  icon: LucideIcon;
+  title: string;
+  description: string;
+}
+
+const highlights: Highlight[] = [
   {
-    icon: <Rocket className="w-8 h-8 text-white" />,
+    icon: Rocket,
     title: 'Innovation',
-    description: 'Always exploring new technologies and pushing boundaries',
-    color: 'from-blue-500 to-purple-600'
+    description: 'Always exploring new technologies and pushing boundaries'
   },
   {
-    icon: <Zap className="w-8 h-8 text-white" />,
+    icon: Zap,
     title: 'Performance',
-    description: 'Building fast, scalable, and efficient applications',
-    color: 'from-green-500 to-teal-600'
+    description: 'Building fast, scalable, and efficient applications'
   },
   {
-    icon: <Star className="w-8 h-8 text-white" />,
+    icon: Star,
     title: 'Quality',
-    description: 'Delivering clean, maintainable, and robust code',
-    color: 'from-orange-500 to-red-600'
+    description: 'Delivering clean, maintainable, and robust code'
   },
   {
-    icon: <Shield className="w-8 h-8 text-white" />,
+    icon: Shield,
     title: 'Security',
-    description: 'Background in Cloud and Information Security',
-    color: 'from-red-500 to-pink-600'
+    description: 'Background in Cloud and Information Security'
   },
   {
-    icon: <Globe className="w-8 h-8 text-white" />,
+    icon: Globe,
     title: 'Full Stack',
-    description: 'End-to-end web development from frontend to backend',
-    color: 'from-cyan-500 to-blue-600'
+    description: 'End-to-end web development from frontend to backend'
   },
   {
-    icon: <Server className="w-8 h-8 text-white" />,
+    icon: Server,
     title: 'DevOps',
-    description: 'AWS cloud deployment with Docker containerization',
-    color: 'from-violet-500 to-purple-600'
+    description: 'AWS cloud deployment with Docker containerization'
   }
 ];
 
 export default function About() {
   return (
-    <div className="min-h-screen pt-28 pb-20 px-6 sm:px-3">
+    <div className="min-h-screen bg-dark-bg pt-28 pb-20 px-4 md:px-8">
       <div className="max-w-5xl mx-auto">
-        <h1 className="text-5xl lg:text-7xl font-bold text-center mb-4 bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent sm:text-3xl">
-          About Me
-        </h1>
-        <p className="text-center text-gray-400 text-lg mb-16 max-w-2xl mx-auto sm:text-base sm:mb-8">
-          Get to know more about who I am and what drives me
-        </p>
+        <PageHeader
+          title="About"
+          accent="Me"
+          subtitle="Get to know more about who I am and what drives me"
+        />
 
-        <div className="bg-white/10 backdrop-blur-md rounded-3xl p-12 border border-white/20 shadow-2xl mb-16 sm:p-5 sm:mb-8">
-          <div className="flex items-center justify-center mb-8 sm:mb-4">
-            <div className="w-32 h-32 bg-gradient-to-br from-purple-500 to-pink-500 rounded-full flex items-center justify-center text-6xl animate-bounce sm:w-20 sm:h-20 sm:text-4xl">
-              👨💻
-            </div>
-          </div>
-          <p className="text-xl text-gray-300 leading-relaxed text-center sm:text-base">
+        <Card className="mb-16 md:mb-24">
+          <p className="text-base md:text-xl text-zinc-300 leading-relaxed">
             Full-Stack Software Engineer and MCA student specializing in building scalable, high-performance web applications. Experienced in turning complex product requirements into clean, production-ready code using React.js, Node.js, and modern cloud ecosystems. Passionate about leveraging AI-assisted development workflows to accelerate delivery and build intuitive digital experiences.
           </p>
-        </div>
+        </Card>
 
-        <h2 className="text-3xl font-bold text-center text-white mb-10 sm:text-xl sm:mb-5">What I Bring to the Table</h2>
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 sm:grid-cols-1 sm:gap-4">
-          {highlights.map((item) => (
-            <div
-              key={item.title}
-              className={`bg-gradient-to-br ${item.color} rounded-2xl p-6 transform hover:scale-105 transition-all duration-300 sm:p-4`}
-            >
-              <div className="mb-4 mx-auto w-fit sm:mb-2">{item.icon}</div>
-              <h3 className="text-lg font-bold text-white mb-2 text-center sm:text-base">{item.title}</h3>
-              <p className="text-white/80 text-sm text-center">{item.description}</p>
-            </div>
+        <h2 className="text-2xl md:text-4xl font-black tracking-tighter uppercase text-white mb-6 md:mb-10">
+          What I Bring to the <span className="text-lime-neon">Table</span>
+        </h2>
+        <ul className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
+          {highlights.map(({ icon: Icon, title, description }) => (
+            <Card as="li" key={title}>
+              <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl border border-white/10">
+                <Icon aria-hidden="true" className="h-6 w-6 text-lime-neon" />
+              </div>
+              <h3 className="text-lg font-bold text-white mb-2">{title}</h3>
+              <p className="text-sm text-zinc-400 leading-relaxed">{description}</p>
+            </Card>
           ))}
-        </div>
+        </ul>
       </div>
     </div>
   );
