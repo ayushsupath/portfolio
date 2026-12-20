@@ -1,13 +1,25 @@
+import type { LucideIcon } from 'lucide-react';
 import { Bot, Code, Globe } from 'lucide-react';
 import { GITHUB_URL } from '../config/links';
+import PageHeader from '../components/ui/PageHeader';
+import Card from '../components/ui/Card';
+import Tag from '../components/ui/Tag';
+import { focusRing } from '../components/ui/styles';
 
-const projects = [
+interface Project {
+  title: string;
+  description: string;
+  tech: string[];
+  icon: LucideIcon;
+  details: string[];
+}
+
+const projects: Project[] = [
   {
     title: 'Smart Resume Builder + AI Analyzer',
     description: 'A comprehensive resume builder with AI-powered features. Built using React.js, Node.js, Express.js, MySQL, and Groq AI (LLaMA 3.3). Deployed on Vercel and Render.',
     tech: ['React.js', 'Node.js', 'Express.js', 'MySQL', 'Groq AI'],
-    color: 'from-purple-500 to-pink-500',
-    icon: <Bot className="w-10 h-10" />,
+    icon: Bot,
     details: [
       'Integrated AI-powered Resume Improver, ATS Score Checker, and PDF Resume Analyzer.',
       'Supports JWT authentication and PDF download.',
@@ -18,8 +30,7 @@ const projects = [
     title: 'CodeJamm - Java Learning Platform',
     description: 'An interactive platform for learning Java, featuring an in-browser compiler with timeout protection and a sandboxed execution environment. 100+ categorized Java programs.',
     tech: ['Java', 'Spring Boot 3.2', 'MySQL', 'Spring Data JPA/Hibernate'],
-    color: 'from-orange-500 to-red-500',
-    icon: <Code className="w-10 h-10" />,
+    icon: Code,
     details: [
       'Integrated an in-browser Java compiler using Java Compiler Service.',
       'RESTful APIs with 20+ endpoints.',
@@ -30,8 +41,7 @@ const projects = [
     title: 'Portfolio Website',
     description: 'A personal portfolio built using React.js and Vite, with automated deployment on Vercel. Features interactive 3D cartoon-style animations and a fully responsive layout.',
     tech: ['React.js', 'Vite', 'Vercel', 'Tailwind CSS'],
-    color: 'from-cyan-500 to-blue-500',
-    icon: <Globe className="w-10 h-10" />,
+    icon: Globe,
     details: [
       'Interactive 3D cartoon-style animations',
       'Fully responsive layout for all devices',
@@ -42,72 +52,53 @@ const projects = [
 
 export default function Projects() {
   return (
-    <div className="min-h-screen pt-28 pb-20 px-6 sm:px-3">
+    <div className="min-h-screen bg-dark-bg pt-28 pb-20 px-4 md:px-8">
       <div className="max-w-6xl mx-auto">
-        <h1 className="text-5xl lg:text-7xl font-bold text-center mb-4 bg-gradient-to-r from-green-400 to-blue-500 bg-clip-text text-transparent sm:text-3xl">
-          Featured Projects
-        </h1>
-        <p className="text-center text-gray-400 text-lg mb-16 max-w-2xl mx-auto sm:text-base sm:mb-8">
-          A selection of projects I've built and contributed to
-        </p>
+        <PageHeader
+          title="Featured"
+          accent="Projects"
+          subtitle="A selection of projects I've built and contributed to"
+        />
 
-        <div className="space-y-10 sm:space-y-5">
-          {projects.map((project) => (
-            <div
-              key={project.title}
-              className="group relative transform transition-all duration-700 hover:scale-[1.02]"
-            >
-              <div className={`bg-gradient-to-br ${project.color} rounded-3xl p-10 border border-white/20 shadow-2xl hover:shadow-3xl transition-all duration-300 relative overflow-hidden sm:p-5`}>
-                {/* Animated Background Pattern */}
-                <div className="absolute inset-0 opacity-10">
-                  <div className="absolute top-4 left-4 w-20 h-20 border-2 border-white rounded-full animate-spin-slow"></div>
-                  <div className="absolute bottom-4 right-4 w-16 h-16 border-2 border-white rounded-full animate-spin-reverse"></div>
+        <div className="space-y-6 md:space-y-8">
+          {projects.map(({ title, description, tech, icon: Icon, details }) => (
+            <Card as="article" key={title}>
+              <div className="flex flex-col md:flex-row md:items-start gap-4 md:gap-6 mb-6">
+                <div className="flex h-12 w-12 md:h-14 md:w-14 flex-shrink-0 items-center justify-center rounded-xl border border-white/10">
+                  <Icon aria-hidden="true" className="h-6 w-6 text-lime-neon" />
                 </div>
-
-                <div className="relative z-10">
-                  <div className="flex items-start gap-5 mb-6 sm:flex-col sm:mb-3">
-                    <div className="w-16 h-16 bg-white/20 rounded-2xl flex items-center justify-center flex-shrink-0 text-white sm:w-12 sm:h-12">
-                      {project.icon}
-                    </div>
-                    <div>
-                      <h2 className="text-3xl font-bold text-white mb-2 sm:text-xl">{project.title}</h2>
-                      <p className="text-white/90 text-lg leading-relaxed sm:text-sm">{project.description}</p>
-                    </div>
-                  </div>
-
-                  {/* Details */}
-                  <div className="grid md:grid-cols-3 gap-3 mb-6 sm:grid-cols-1 sm:gap-2 sm:mb-3">
-                    {project.details.map((detail, idx) => (
-                      <div key={idx} className="bg-white/10 rounded-xl p-3 flex items-start gap-2">
-                        <div className="w-2 h-2 bg-white rounded-full mt-2 flex-shrink-0"></div>
-                        <p className="text-white/90 text-sm">{detail}</p>
-                      </div>
-                    ))}
-                  </div>
-
-                  {/* Tech Stack */}
-                  <div className="flex flex-wrap gap-2">
-                    {project.tech.map((tech) => (
-                      <span
-                        key={tech}
-                        className="px-4 py-1.5 bg-white/20 rounded-full text-sm font-medium text-white border border-white/30 sm:px-2 sm:py-0.5 sm:text-xs"
-                      >
-                        {tech}
-                      </span>
-                    ))}
-                  </div>
+                <div className="min-w-0">
+                  <h2 className="text-xl md:text-3xl font-bold text-white mb-2">{title}</h2>
+                  <p className="text-sm md:text-lg text-zinc-300 leading-relaxed">{description}</p>
                 </div>
               </div>
-            </div>
+
+              <ul className="grid grid-cols-1 md:grid-cols-3 gap-3 mb-6">
+                {details.map((detail) => (
+                  <li key={detail} className="flex items-start gap-3 rounded-xl border border-white/10 p-3 md:p-4">
+                    <span aria-hidden="true" className="mt-2 h-1.5 w-1.5 flex-shrink-0 bg-lime-neon" />
+                    <p className="text-sm text-zinc-300">{detail}</p>
+                  </li>
+                ))}
+              </ul>
+
+              <ul aria-label="Tech stack" className="flex flex-wrap gap-2">
+                {tech.map((item) => (
+                  <li key={item} className="max-w-full">
+                    <Tag>{item}</Tag>
+                  </li>
+                ))}
+              </ul>
+            </Card>
           ))}
         </div>
 
-        <div className="mt-12 flex justify-center">
+        <div className="mt-12 flex">
           <a
             href={GITHUB_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center justify-center rounded-full bg-white text-slate-900 font-semibold px-8 py-4 shadow-lg shadow-white/10 transition transform hover:-translate-y-1 hover:scale-[1.01] hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-cyan-400"
+            className={`inline-flex w-full md:w-auto items-center justify-center rounded-full bg-lime-neon px-8 py-4 text-sm font-bold uppercase tracking-widest text-black transition-transform hover:scale-105 ${focusRing}`}
           >
             More projects
           </a>
