@@ -1,114 +1,116 @@
-import type { ReactNode } from 'react';
+import type { LucideIcon } from 'lucide-react';
 import { Mail, Phone, MapPin, Github, Linkedin, Send } from 'lucide-react';
+import PageHeader from '../components/ui/PageHeader';
+import Card from '../components/ui/Card';
 import { EMAIL, GITHUB_URL, LINKEDIN_URL } from '../config/links';
+import { ctaBase, ctaSolid, focusRing } from '../components/ui/styles';
 
 interface ContactItem {
-  icon: ReactNode;
+  icon: LucideIcon;
   title: string;
   value: string;
   href?: string;
-  color: string;
+}
+
+interface SocialLink {
+  icon: LucideIcon;
+  label: string;
+  href: string;
 }
 
 const contactItems: ContactItem[] = [
   {
-    icon: <Mail className="w-8 h-8 text-white" />,
+    icon: Mail,
     title: 'Email',
     value: EMAIL,
-    href: `mailto:${EMAIL}`,
-    color: 'from-blue-500 to-purple-600'
+    href: `mailto:${EMAIL}`
   },
   {
-    icon: <Phone className="w-8 h-8 text-white" />,
+    icon: Phone,
     title: 'Phone',
     value: '+91 8718801591',
-    href: 'tel:+918718801591',
-    color: 'from-green-500 to-teal-600'
+    href: 'tel:+918718801591'
   },
   {
-    icon: <MapPin className="w-8 h-8 text-white" />,
+    icon: MapPin,
     title: 'Location',
-    value: 'Indore, India',
-    color: 'from-red-500 to-pink-600'
+    value: 'Indore, India'
   }
 ];
 
-const socials = [
+const socials: SocialLink[] = [
   {
-    icon: <Github className="w-6 h-6" />,
+    icon: Github,
     label: 'GitHub',
-    href: GITHUB_URL,
-    color: 'hover:text-purple-300'
+    href: GITHUB_URL
   },
   {
-    icon: <Linkedin className="w-6 h-6" />,
+    icon: Linkedin,
     label: 'LinkedIn',
-    href: LINKEDIN_URL,
-    color: 'hover:text-blue-300'
+    href: LINKEDIN_URL
   }
 ];
 
 export default function Contact() {
   return (
-    <div className="min-h-screen pt-28 pb-20 px-6 sm:px-3">
-      <div className="max-w-4xl mx-auto">
-        <h1 className="text-5xl lg:text-7xl font-bold text-center mb-4 bg-gradient-to-r from-pink-400 to-red-500 bg-clip-text text-transparent sm:text-3xl">
-          Let's Connect
-        </h1>
-        <p className="text-center text-gray-400 text-lg mb-16 max-w-2xl mx-auto sm:text-base sm:mb-8">
-          Feel free to reach out for opportunities, collaborations, or just to say hi!
-        </p>
+    <div className="min-h-screen bg-dark-bg pt-28 pb-20 px-4 md:px-8">
+      <div className="max-w-5xl mx-auto">
+        <PageHeader
+          title="Let's"
+          accent="Connect"
+          subtitle="Feel free to reach out for opportunities, collaborations, or just to say hi!"
+        />
 
-        <div className="grid md:grid-cols-3 gap-6 mb-12 sm:grid-cols-1 sm:gap-4 sm:mb-6">
-          {contactItems.map((item) => {
-            const cardClass = "group bg-white/10 backdrop-blur-md rounded-2xl p-8 border border-white/20 shadow-xl hover:shadow-2xl transition-all duration-300 hover:scale-105 text-center block sm:p-5";
+        <ul className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6 mb-10 md:mb-16">
+          {contactItems.map(({ icon: Icon, title, value, href }) => {
             const content = (
-              <>
-                <div className={`w-16 h-16 bg-gradient-to-br ${item.color} rounded-full flex items-center justify-center mx-auto mb-4 group-hover:animate-bounce sm:w-12 sm:h-12 sm:mb-2`}>
-                  {item.icon}
+              <Card interactive={Boolean(href)} className="h-full">
+                <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl border border-white/10">
+                  <Icon aria-hidden="true" className="h-6 w-6 text-lime-neon" />
                 </div>
-                <h3 className="text-xl font-bold text-white mb-2 sm:text-base sm:mb-1">{item.title}</h3>
-                <p className="text-gray-300 sm:text-sm">{item.value}</p>
-              </>
+                <h2 className="text-lg font-bold text-white mb-1">{title}</h2>
+                <p className="text-sm md:text-base text-zinc-400 break-all">{value}</p>
+              </Card>
             );
-            return item.href ? (
-              <a key={item.title} href={item.href} className={cardClass}>
-                {content}
-              </a>
-            ) : (
-              <div key={item.title} className={cardClass}>
-                {content}
-              </div>
+            return (
+              <li key={title}>
+                {href ? (
+                  <a href={href} className={`block h-full rounded-2xl ${focusRing}`}>
+                    {content}
+                  </a>
+                ) : (
+                  content
+                )}
+              </li>
             );
           })}
-        </div>
+        </ul>
 
-        {/* Social Links */}
-        <div className="bg-white/10 backdrop-blur-md rounded-3xl p-10 border border-white/20 shadow-2xl text-center sm:p-5">
-          <h2 className="text-2xl font-bold text-white mb-6 sm:text-lg sm:mb-3">Find me on</h2>
-          <div className="flex justify-center space-x-6 mb-8 sm:space-x-4 sm:mb-4">
-            {socials.map((social) => (
-              <a
-                key={social.label}
-                href={social.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={`w-14 h-14 bg-white/10 rounded-full flex items-center justify-center border border-white/20 hover:bg-white/20 transition-all duration-300 hover:scale-110 text-white ${social.color} sm:w-11 sm:h-11`}
-                aria-label={social.label}
-              >
-                {social.icon}
-              </a>
+        <Card className="text-center">
+          <h2 className="text-2xl md:text-4xl font-black tracking-tighter uppercase text-white mb-6 md:mb-8">
+            Find me on
+          </h2>
+          <ul className="flex justify-center gap-4 mb-8 md:mb-10">
+            {socials.map(({ icon: Icon, label, href }) => (
+              <li key={label}>
+                <a
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={label}
+                  className={`flex h-12 w-12 md:h-14 md:w-14 items-center justify-center rounded-full border border-white/20 text-white transition-colors hover:border-lime-neon hover:text-lime-neon ${focusRing}`}
+                >
+                  <Icon aria-hidden="true" className="h-5 w-5 md:h-6 md:w-6" />
+                </a>
+              </li>
             ))}
-          </div>
+          </ul>
 
-          <a
-            href={`mailto:${EMAIL}`}
-            className="inline-flex items-center gap-2 bg-gradient-to-r from-purple-500 to-pink-500 text-white px-8 py-4 rounded-full font-bold text-lg transform transition-all duration-300 hover:scale-110 hover:shadow-lg sm:px-5 sm:py-2 sm:text-base"
-          >
-            <Send className="w-5 h-5" />
+          <a href={`mailto:${EMAIL}`} className={`${ctaBase} ${ctaSolid} ${focusRing}`}>
+            <Send aria-hidden="true" className="h-5 w-5" />
             <span>Get In Touch</span>
           </a>
-        </div>
+        </Card>
       </div>
     </div>
   );

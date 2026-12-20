@@ -83,6 +83,7 @@ export default function Experience() {
                   href={experience.certificateUrl}
                   target="_blank"
                   rel="noopener noreferrer"
+                  aria-label={`View Certificate: ${experience.title} (opens in new tab)`}
                   className={`mt-6 inline-flex w-full md:w-auto items-center justify-center rounded-full border border-white/20 px-6 py-3 text-xs font-bold uppercase tracking-widest text-white transition-colors hover:border-lime-neon hover:text-lime-neon ${focusRing}`}
                 >
                   View Certificate
