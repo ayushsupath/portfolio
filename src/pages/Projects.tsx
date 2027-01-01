@@ -28,7 +28,7 @@ const projects: Project[] = [
   },
   {
     title: 'CodeJamm - Java Learning Platform',
-    description: 'An interactive platform for learning Java, featuring an in-browser compiler with timeout protection and a sandboxed execution environment. 100+ categorized Java programs.',
+    description: 'An interactive platform for learning Java, featuring an in-browser compiler with timeout protection and 88 categorized Java programs.',
     tech: ['Java', 'Spring Boot 3.2', 'MySQL', 'Spring Data JPA/Hibernate'],
     icon: Code,
     details: [
@@ -39,13 +39,13 @@ const projects: Project[] = [
   },
   {
     title: 'Portfolio Website',
-    description: 'A personal portfolio built using React.js and Vite, with automated deployment on Vercel. Features interactive 3D cartoon-style animations and a fully responsive layout.',
+    description: 'A personal portfolio built using React.js and Vite, with automated deployment on Vercel. Features a rotating 3D cube, live GitHub and LeetCode stats, and a fully responsive layout.',
     tech: ['React.js', 'Vite', 'Vercel', 'Tailwind CSS'],
     icon: Globe,
     details: [
-      'Interactive 3D cartoon-style animations',
+      'Rotating 3D cube hero built with CSS',
       'Fully responsive layout for all devices',
-      'Includes direct integration with GitHub, LinkedIn, and Vercel link.'
+      'Live GitHub and LeetCode stats, plus a contact form'
     ]
   }
 ];
