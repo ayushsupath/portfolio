@@ -15,14 +15,27 @@ interface ExperienceItem {
 
 const experiences: ExperienceItem[] = [
   {
+    title: 'Frontend Developer Intern',
+    company: 'aTitan, Inc.',
+    location: 'Remote',
+    duration: '2026 – Present',
+    responsibilities: [
+      'Rebuilding the company website (59 routes) in Next.js, TypeScript and Tailwind CSS, matching the Figma design at desktop (1512px) and mobile (390px)',
+      'Built reusable, content-driven page sections with opt-in settings, so new pages reuse the same components without changing existing ones',
+      'Implemented interactive UI such as hover-reveal cards, an animated connection diagram, an events gallery and linked press coverage, and served images from the company CDN',
+      'Worked through GitHub pull requests with CTO code review, and ran automated audits for layout overflow, broken links and Figma height differences across six screen widths'
+    ]
+  },
+  {
     title: 'Software Engineer Intern',
     company: 'Ideactra Technologies Pvt. Ltd',
     location: 'Remote',
-    duration: 'July 2026 - Present',
+    duration: 'July 2026 – August 2026',
     responsibilities: [
-      'Contributing to full-stack development of IdeactraConnect using React (Vite, Tailwind CSS) on the frontend and FastAPI (Python, SQLAlchemy ORM) on the backend, with PostgreSQL as the database',
-      'Working with WebSockets for real-time features, JWT-based authentication, and RESTful API design',
-      'Following an agile development process — sprint-based tickets on ClickUp, Git version control, and collaborative code reviews via GitHub PRs'
+      'Developed full-stack features for IdeactraConnect using React.js on the frontend and FastAPI with Python and SQLAlchemy on the backend',
+      'Built video uploads for dashboard posts and profile and cover photo uploads using Azure Blob Storage',
+      'Built RESTful APIs, validation schemas and the Events and RSVP modules, and tested the APIs before rollout',
+      'Worked in Git/GitHub feature branches with code review and merge conflict resolution to support smooth CI/CD deployments, and documented the implemented features'
     ]
   },
   {
