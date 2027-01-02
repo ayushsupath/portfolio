@@ -17,7 +17,7 @@ export default function Home() {
           </div>
           <div className="w-full md:w-2/3">
             <p className="text-lg md:text-xl lg:text-2xl text-zinc-400 leading-relaxed font-light">
-              Motivated MCA student at SGSITS with strong skills in full-stack development and a background in Cloud and Information Security. Experienced in building scalable web apps and passionate about learning and solving real-world problems. Seeking internship or entry-level role to contribute technical skills and grow professionally.
+              MCA student at SGSITS Indore and full-stack developer with experience in React.js, Next.js, TypeScript, FastAPI and Node.js/Express. Built features through software engineering and frontend internships, and delivered independent full-stack projects across frontend, backend and database layers. Seeking Software Engineer roles.
             </p>
           </div>
         </div>

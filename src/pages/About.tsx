@@ -37,8 +37,8 @@ const highlights: Highlight[] = [
   },
   {
     icon: Server,
-    title: 'DevOps',
-    description: 'AWS cloud deployment with Docker containerization'
+    title: 'Cloud & Deployment',
+    description: 'Azure Blob Storage for uploads, with deployments on Vercel and Render'
   }
 ];
 
@@ -54,7 +54,7 @@ export default function About() {
 
         <Card className="mb-16 md:mb-24">
           <p className="text-base md:text-xl text-zinc-300 leading-relaxed">
-            Full-Stack Software Engineer and MCA student specializing in building scalable, high-performance web applications. Experienced in turning complex product requirements into clean, production-ready code using React.js, Node.js, and modern cloud ecosystems. Passionate about leveraging AI-assisted development workflows to accelerate delivery and build intuitive digital experiences.
+            MCA student at SGSITS Indore and full-stack developer with experience in React.js, Next.js, TypeScript, FastAPI and Node.js/Express. Built features through software engineering and frontend internships, and delivered independent full-stack projects across frontend, backend and database layers. Seeking Software Engineer roles.
           </p>
         </Card>
 
